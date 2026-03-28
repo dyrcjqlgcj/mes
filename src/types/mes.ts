@@ -11,7 +11,14 @@ export interface OrderItem {
   managerName: string;
   shippingDate: string;
   status: string;
+  saleType: string;
+  orderType: string;
+  paymentCondition: string;
+  technicalRequirementTitle: string;
+  technicalRequirement: string;
   quantity: number;
+  orderDate: string;
+  updatedAt: string;
 }
 
 export interface OrderPlanItem {
@@ -28,9 +35,18 @@ export interface ProductionItem {
   orderNo: string;
   productModel: string;
   productType: string;
+  voltageSpec: string;
+  currentSpec: string;
+  accuracy: string;
+  meterConstant: string;
   technicsFlow: string;
+  funPlan: string;
   status: string;
   quantity: number;
+  startUser: string;
+  startDate: string;
+  assessor: string;
+  assessDate: string;
 }
 
 export interface ProductModelItem {
@@ -54,11 +70,16 @@ export interface WorkshopItem {
 export interface QualityItem {
   issueCode: string;
   issueType: string;
+  issueLevel: string;
   productModel: string;
   lineName: string;
+  stationName: string;
   status: string;
   owner: string;
+  causeType: string;
   foundAt: string;
+  closeAt: string;
+  description: string;
 }
 
 export interface ReportItem {

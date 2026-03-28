@@ -12,19 +12,62 @@ import type {
   WorkshopItem
 } from '@/types/mes';
 
-export const getDashboardStats = async (): Promise<StatCard[]> => {
-  return [
-    { title: '待处理订单', value: 128, trend: '订单录入待跟进 12 单' },
-    { title: '在制工单', value: 36, trend: '当前 5 条产线运行中' },
-    { title: '质量预警', value: 5, trend: '2 条工艺异常待闭环' },
-    { title: '今日报表', value: 12, trend: '日报/质量报表已生成' }
-  ];
-};
+export const getDashboardStats = async (): Promise<StatCard[]> => [
+  { title: '待处理订单', value: 128, trend: '订单录入待跟进 12 单' },
+  { title: '在制工单', value: 36, trend: '当前 5 条产线运行中' },
+  { title: '质量预警', value: 5, trend: '2 条工艺异常待闭环' },
+  { title: '今日报表', value: 12, trend: '日报/质量报表已生成' }
+];
 
 export const getOrders = async (): Promise<OrderItem[]> => [
-  { orderNo: 'ORD-202603-001', contractNo: 'SC-001', customerName: '华东客户A', managerName: '王工', shippingDate: '2026-04-02', status: '新录入', quantity: 1200 },
-  { orderNo: 'ORD-202603-002', contractNo: 'SC-002', customerName: '海外客户B', managerName: '李工', shippingDate: '2026-04-08', status: '已审核', quantity: 600 },
-  { orderNo: 'ORD-202603-003', contractNo: 'SC-003', customerName: '南方客户C', managerName: '陈工', shippingDate: '2026-04-10', status: '已下达', quantity: 800 }
+  {
+    orderNo: 'ORD-202603-001',
+    contractNo: 'SC-001',
+    customerName: '华东客户A',
+    managerName: '王工',
+    shippingDate: '2026-04-02',
+    status: '新录入',
+    saleType: '内销',
+    orderType: '正常单',
+    paymentCondition: '月结30天',
+    technicalRequirementTitle: '三相表技术要求V1',
+    technicalRequirement: '要求完成ESAM参数校验、清零校验、出厂封印检查。',
+    quantity: 1200,
+    orderDate: '2026-03-28 08:10',
+    updatedAt: '2026-03-28 09:20'
+  },
+  {
+    orderNo: 'ORD-202603-002',
+    contractNo: 'SC-002',
+    customerName: '海外客户B',
+    managerName: '李工',
+    shippingDate: '2026-04-08',
+    status: '已审核',
+    saleType: '外销',
+    orderType: '返修单',
+    paymentCondition: '预付50%',
+    technicalRequirementTitle: '单相表返修要求',
+    technicalRequirement: '重点检查通讯模块和铭牌一致性，返修后须复检。',
+    quantity: 600,
+    orderDate: '2026-03-27 14:30',
+    updatedAt: '2026-03-28 08:45'
+  },
+  {
+    orderNo: 'ORD-202603-003',
+    contractNo: 'SC-003',
+    customerName: '南方客户C',
+    managerName: '陈工',
+    shippingDate: '2026-04-10',
+    status: '已下达',
+    saleType: '内销',
+    orderType: '正常单',
+    paymentCondition: '现款现货',
+    technicalRequirementTitle: '封印检验补充要求',
+    technicalRequirement: '需增加条码绑定校验和包装前抽检。',
+    quantity: 800,
+    orderDate: '2026-03-26 16:20',
+    updatedAt: '2026-03-28 10:15'
+  }
 ];
 
 export const getOrderPlans = async (): Promise<OrderPlanItem[]> => [
@@ -33,9 +76,60 @@ export const getOrderPlans = async (): Promise<OrderPlanItem[]> => [
 ];
 
 export const getProductions = async (): Promise<ProductionItem[]> => [
-  { produceOrderName: 'MO-202603-001', orderNo: 'ORD-202603-001', productModel: 'DTZY-3P', productType: '三相表', technicsFlow: '三相总装流程', status: '生产中', quantity: 1200 },
-  { produceOrderName: 'MO-202603-002', orderNo: 'ORD-202603-002', productModel: 'DDSY-1P', productType: '单相表', technicsFlow: '单相校表流程', status: '已下达', quantity: 600 },
-  { produceOrderName: 'MO-202603-003', orderNo: 'ORD-202603-003', productModel: 'DTSD-3P', productType: '三相表', technicsFlow: '封印检验流程', status: '已审核', quantity: 800 }
+  {
+    produceOrderName: 'MO-202603-001',
+    orderNo: 'ORD-202603-001',
+    productModel: 'DTZY-3P',
+    productType: '三相表',
+    voltageSpec: '3x220/380V',
+    currentSpec: '10(60)A',
+    accuracy: '1级',
+    meterConstant: '1600imp/kWh',
+    technicsFlow: '三相总装流程',
+    funPlan: '三相功能初测方案A',
+    status: '生产中',
+    quantity: 1200,
+    startUser: '张计划',
+    startDate: '2026-03-28 08:00',
+    assessor: '李审核',
+    assessDate: '2026-03-28 08:20'
+  },
+  {
+    produceOrderName: 'MO-202603-002',
+    orderNo: 'ORD-202603-002',
+    productModel: 'DDSY-1P',
+    productType: '单相表',
+    voltageSpec: '220V',
+    currentSpec: '5(60)A',
+    accuracy: '1级',
+    meterConstant: '3200imp/kWh',
+    technicsFlow: '单相校表流程',
+    funPlan: '单相功能初测方案B',
+    status: '已下达',
+    quantity: 600,
+    startUser: '张计划',
+    startDate: '2026-03-28 08:30',
+    assessor: '王审核',
+    assessDate: '2026-03-28 08:50'
+  },
+  {
+    produceOrderName: 'MO-202603-003',
+    orderNo: 'ORD-202603-003',
+    productModel: 'DTSD-3P',
+    productType: '三相表',
+    voltageSpec: '3x220/380V',
+    currentSpec: '1.5(6)A',
+    accuracy: '0.5S',
+    meterConstant: '2000imp/kWh',
+    technicsFlow: '封印检验流程',
+    funPlan: '高精度复检方案',
+    status: '已审核',
+    quantity: 800,
+    startUser: '陈计划',
+    startDate: '2026-03-28 09:10',
+    assessor: '赵审核',
+    assessDate: '2026-03-28 09:40'
+  }
 ];
 
 export const getProductModels = async (): Promise<ProductModelItem[]> => [
@@ -49,8 +143,34 @@ export const getWorkshops = async (): Promise<WorkshopItem[]> => [
 ];
 
 export const getQualities = async (): Promise<QualityItem[]> => [
-  { issueCode: 'Q-24001', issueType: '工艺异常', productModel: 'DTZY-3P', lineName: '一线', status: '待处理', owner: '赵质检', foundAt: '2026-03-28 07:50' },
-  { issueCode: 'Q-24002', issueType: '物料异常', productModel: 'DDSY-1P', lineName: '二线', status: '处理中', owner: '孙工艺', foundAt: '2026-03-28 09:10' }
+  {
+    issueCode: 'Q-24001',
+    issueType: '工艺异常',
+    issueLevel: '高',
+    productModel: 'DTZY-3P',
+    lineName: '一线',
+    stationName: '总装工位',
+    status: '待处理',
+    owner: '赵质检',
+    causeType: '工艺流程',
+    foundAt: '2026-03-28 07:50',
+    closeAt: '-',
+    description: '总装后条码绑定失败，存在批次性风险。'
+  },
+  {
+    issueCode: 'Q-24002',
+    issueType: '物料异常',
+    issueLevel: '中',
+    productModel: 'DDSY-1P',
+    lineName: '二线',
+    stationName: '校表工位',
+    status: '处理中',
+    owner: '孙工艺',
+    causeType: '物料编码',
+    foundAt: '2026-03-28 09:10',
+    closeAt: '-',
+    description: '主板组件A固件版本不一致，需隔离复核。'
+  }
 ];
 
 export const getReports = async (): Promise<ReportItem[]> => [

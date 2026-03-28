@@ -1,9 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
 import { useUserStore } from '@/store/modules/user';
-import coreRoutes from './modules/core';
-import businessRoutes from './modules/business';
-import qualityRoutes from './modules/quality';
-import systemRoutes from './modules/system';
+import { appRoutes } from './modules';
 
 const routes: RouteRecordRaw[] = [
   {
@@ -12,10 +9,7 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/views/login/index.vue'),
     meta: { title: '登录' }
   },
-  coreRoutes,
-  businessRoutes,
-  qualityRoutes,
-  systemRoutes
+  ...appRoutes
 ];
 
 const router = createRouter({
@@ -25,12 +19,8 @@ const router = createRouter({
 
 router.beforeEach((to) => {
   const userStore = useUserStore();
-  if (to.path !== '/login' && !userStore.isLogin) {
-    return '/login';
-  }
-  if (to.path === '/login' && userStore.isLogin) {
-    return '/dashboard';
-  }
+  if (to.path !== '/login' && !userStore.isLogin) return '/login';
+  if (to.path === '/login' && userStore.isLogin) return '/dashboard';
   return true;
 });
 
