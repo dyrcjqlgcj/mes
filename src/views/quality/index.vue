@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue';
+import { useRouter } from 'vue-router';
 import { getQualities } from '@/api/mes';
 import PagePanel from '@/components/PagePanel.vue';
 import type { QualityItem } from '@/types/mes';
 import { getStatusType } from '@/utils/status';
 
+const router = useRouter();
 const drawerVisible = ref(false);
 const currentRow = ref<QualityItem | null>(null);
 const sourceData = ref<QualityItem[]>([]);
@@ -15,7 +17,7 @@ onMounted(async () => {
 });
 
 const tableData = computed(() => sourceData.value.filter(item => {
-  const hitKeyword = !query.keyword || [item.issueCode, item.productModel, item.lineName].some(v => v.includes(query.keyword));
+  const hitKeyword = !query.keyword || [item.issueCode, item.productModel, item.lineName, item.orderNo, item.produceOrderName].some(v => v.includes(query.keyword));
   const hitStatus = !query.status || item.status === query.status;
   const hitCauseType = !query.causeType || item.causeType === query.causeType;
   return hitKeyword && hitStatus && hitCauseType;
@@ -43,11 +45,11 @@ const openDetail = (row: QualityItem) => {
       </div>
     </div>
 
-    <PagePanel title="质量管理" extra="参考旧 MES：异常分类 / 现象 / 原因 / 质量追踪">
+    <PagePanel title="质量管理" extra="参考旧 MES：异常分类 / 现象 / 原因 / 质量追踪；可回溯订单和工单">
       <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
         <div class="mb-3 text-sm font-semibold text-slate-700">条件查询</div>
         <div class="grid grid-cols-4 gap-3">
-          <el-input v-model="query.keyword" placeholder="问题单号 / 产品型号 / 产线" />
+          <el-input v-model="query.keyword" placeholder="问题单号 / 订单 / 工单 / 产品型号 / 产线" />
           <el-select v-model="query.status" placeholder="处理状态" clearable>
             <el-option label="待处理" value="待处理" />
             <el-option label="处理中" value="处理中" />
@@ -66,6 +68,8 @@ const openDetail = (row: QualityItem) => {
       <div class="mt-4">
         <el-table :data="tableData" stripe border>
           <el-table-column prop="issueCode" label="问题单号" min-width="140" fixed="left" />
+          <el-table-column prop="orderNo" label="订单编号" min-width="140" />
+          <el-table-column prop="produceOrderName" label="生产工单" min-width="150" />
           <el-table-column prop="issueType" label="异常类型" min-width="120" />
           <el-table-column prop="issueLevel" label="等级" min-width="80" />
           <el-table-column prop="productModel" label="产品型号" min-width="120" />
@@ -75,9 +79,12 @@ const openDetail = (row: QualityItem) => {
           <el-table-column label="状态" min-width="110"><template #default="scope"><el-tag :type="getStatusType(scope.row.status)">{{ scope.row.status }}</el-tag></template></el-table-column>
           <el-table-column prop="owner" label="责任人" min-width="100" />
           <el-table-column prop="foundAt" label="发现时间" min-width="160" />
-          <el-table-column prop="closeAt" label="关闭时间" min-width="160" />
-          <el-table-column label="操作" fixed="right" min-width="120">
-            <template #default="scope"><el-button link type="primary" @click="openDetail(scope.row)">查看</el-button></template>
+          <el-table-column label="操作" fixed="right" min-width="180">
+            <template #default="scope">
+              <el-button link type="primary" @click="openDetail(scope.row)">查看</el-button>
+              <el-button link type="primary" @click="router.push('/production')">工单</el-button>
+              <el-button link type="primary" @click="router.push('/orders/input')">订单</el-button>
+            </template>
           </el-table-column>
         </el-table>
       </div>
@@ -88,6 +95,8 @@ const openDetail = (row: QualityItem) => {
         <el-descriptions :column="2" border>
           <el-descriptions-item label="问题单号">{{ currentRow.issueCode }}</el-descriptions-item>
           <el-descriptions-item label="异常类型">{{ currentRow.issueType }}</el-descriptions-item>
+          <el-descriptions-item label="订单编号">{{ currentRow.orderNo }}</el-descriptions-item>
+          <el-descriptions-item label="生产工单">{{ currentRow.produceOrderName }}</el-descriptions-item>
           <el-descriptions-item label="等级">{{ currentRow.issueLevel }}</el-descriptions-item>
           <el-descriptions-item label="产品型号">{{ currentRow.productModel }}</el-descriptions-item>
           <el-descriptions-item label="产线">{{ currentRow.lineName }}</el-descriptions-item>

@@ -16,6 +16,8 @@ export interface OrderItem {
   paymentCondition: string;
   technicalRequirementTitle: string;
   technicalRequirement: string;
+  relatedPlanNo: string;
+  relatedProduceOrderNo: string;
   quantity: number;
   orderDate: string;
   updatedAt: string;
@@ -27,12 +29,15 @@ export interface OrderPlanItem {
   customerName: string;
   planDate: string;
   status: string;
+  planType: string;
+  relatedProduceOrderNo: string;
   quantity: number;
 }
 
 export interface ProductionItem {
   produceOrderName: string;
   orderNo: string;
+  relatedPlanNo: string;
   productModel: string;
   productType: string;
   voltageSpec: string;
@@ -41,6 +46,7 @@ export interface ProductionItem {
   meterConstant: string;
   technicsFlow: string;
   funPlan: string;
+  relatedQualityCount: number;
   status: string;
   quantity: number;
   startUser: string;
@@ -72,6 +78,8 @@ export interface QualityItem {
   issueType: string;
   issueLevel: string;
   productModel: string;
+  orderNo: string;
+  produceOrderName: string;
   lineName: string;
   stationName: string;
   status: string;
@@ -89,6 +97,7 @@ export interface ReportItem {
   creator: string;
   createdAt: string;
   status: string;
+  sourceModule: string;
 }
 
 export interface AnnouncementItem {
@@ -103,6 +112,7 @@ export interface BaseDataItem {
   category: string;
   code: string;
   name: string;
+  relatedModules: string;
   remark: string;
 }
 
