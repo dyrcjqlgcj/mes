@@ -35,7 +35,7 @@ router.beforeEach((to) => {
 });
 
 router.afterEach((to) => {
-  document.title = `${String(to.meta.title ?? 'MES Vue Admin')} - MES Vue Admin`;
+  document.title = `${String(to.meta.title ?? 'MES 生产管理系统')} - MES 生产管理系统`;
 });
 
 export default router;

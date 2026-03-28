@@ -32,8 +32,8 @@ const logout = () => {
         <div class="flex items-center gap-3 overflow-hidden">
           <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500 font-bold">MES</div>
           <div v-show="!isCollapse" class="min-w-0">
-            <div class="truncate text-base font-semibold">MES 管理平台</div>
-            <div class="truncate text-xs text-slate-400">基于 vue_mes 轻量化裁剪</div>
+            <div class="truncate text-base font-semibold">MES 生产管理系统</div>
+            <div class="truncate text-xs text-slate-400">基于 vue_mes 参考模版裁剪</div>
           </div>
         </div>
       </div>
