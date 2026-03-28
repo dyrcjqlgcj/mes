@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  background: #f3f6fb;
+  color: #1f2937;
+}
+
+body {
+  margin: 0;
+  min-width: 1280px;
+  background: #f3f6fb;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.card-panel {
+  @apply rounded-2xl bg-white shadow-panel border border-slate-100;
+}
+
+.page-title {
+  @apply text-2xl font-semibold text-slate-800;
+}
+
+.page-subtitle {
+  @apply text-sm text-slate-500;
+}
+
+.table-toolbar {
+  @apply mb-4 flex flex-wrap items-center gap-3;
+}
